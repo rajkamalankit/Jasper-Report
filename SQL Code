@@ -1,0 +1,36 @@
+use Batch21
+
+CREATE TABLE dbo.Employees (
+    EmployeeID   INT IDENTITY(1,1) NOT NULL
+        CONSTRAINT PK_Employees PRIMARY KEY,
+    FirstName    NVARCHAR(100) NOT NULL,
+    LastName     NVARCHAR(100) NOT NULL,
+    Department   NVARCHAR(100) NULL,
+    JobTitle     NVARCHAR(100) NULL,
+    AnnualSalary DECIMAL(12, 2) NOT NULL
+        CONSTRAINT CK_Employees_AnnualSalary CHECK (AnnualSalary >= 0),
+    Bonus        DECIMAL(12, 2) NOT NULL
+        CONSTRAINT DF_Employees_Bonus DEFAULT (0),
+    CurrencyCode CHAR(3) NOT NULL
+        CONSTRAINT DF_Employees_CurrencyCode DEFAULT ('USD'),
+    HireDate     DATE NULL,
+    CreatedAt    DATETIME2 NOT NULL
+        CONSTRAINT DF_Employees_CreatedAt DEFAULT (SYSUTCDATETIME()),
+
+
+
+      
+
+    CONSTRAINT CK_Employees_Bonus CHECK (Bonus >= 0)
+);
+
+
+
+  INSERT INTO dbo.Employees
+    (FirstName, LastName, Department, JobTitle, AnnualSalary, Bonus, CurrencyCode, HireDate)
+VALUES
+    (N'Ava',    N'Patel',   N'Finance',     N'Analyst',             75000.00, 5000.00, 'USD', '2024-03-15'),
+    (N'Liam',   N'Chen',    N'Engineering', N'Software Developer',  95000.00, 8000.00, 'USD', '2023-07-10'),
+    (N'Sofia',  N'Garcia',  N'Human Resources', N'HR Specialist',   68000.00, 3000.00, 'USD', '2022-11-01'),
+    (N'Noah',   N'Johnson', N'Marketing',    N'Marketing Manager',  88000.00, 7000.00, 'USD', '2021-05-24'),
+    (N'Emma',   N'Williams',N'Sales',        N'Sales Representative', 62000.00, 4500.00, 'USD', '2024-01-08');
